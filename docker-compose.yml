@@ -1,8 +1,9 @@
-version: '2'
 services:
   db:
     image: mongo
+    restart: always
   web:
+    restart: always
     build: .
     command: make serve
     environment:
@@ -11,6 +12,6 @@ services:
     volumes:
       - .:/opt/webapp
     ports:
-      - "5000:5000"
+      - "5001:5000"
     depends_on:
       - db
