@@ -1,9 +1,11 @@
 services:
   db:
+    restart: unless-stopped
     image: mongo
-    restart: always
+    networks:
+      - explainshell
   web:
-    restart: always
+    restart: unless-stopped
     build: 
       context: .
       dockerfile: Dockerfile
@@ -17,3 +19,9 @@ services:
       - "5001:5000"
     depends_on:
       - db
+    networks:
+      - explainshell
+
+networks:
+  explainshell:
+    driver: bridge
