@@ -4,7 +4,9 @@ services:
     restart: always
   web:
     restart: always
-    build: .
+    build: 
+      context: .
+      dockerfile: Dockerfile
     command: make serve
     environment:
       - MONGO_URI=mongodb://db

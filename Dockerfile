@@ -1,4 +1,4 @@
-FROM python:2.7
+FROM python:3.12
 
 RUN sed -i -e 's|deb.debian.org|archive.debian.org|g' -e 's|security.debian.org|archive.debian.org|g' /etc/apt/sources.list \
   && sed -i '/^deb .* buster-updates/d' /etc/apt/sources.list \
@@ -7,15 +7,12 @@ RUN sed -i -e 's|deb.debian.org|archive.debian.org|g' -e 's|security.debian.org|
   && apt-get clean \
   && rm -rf /var/lib/apt/lists/*
 
-ADD ./requirements.txt /tmp/requirements.txt
-
-RUN pip install --upgrade pip \
-  && python --version \
-  && pip install -r /tmp/requirements.txt \
-  && rm -rf ~/.cache/pip/*
-
-ADD ./ /opt/webapp/
 WORKDIR /opt/webapp
+COPY . .
+
+RUN pip3 install --no-cache-dir --no-warn-script-location --upgrade pip setuptools wheel virtualenv \
+  && pip3 install --no-cache-dir --no-warn-script-location -r requirements.txt
+
 EXPOSE 5000
 
-CMD ["make", "serve"]
+CMD ["python3", "runserver.py"]
