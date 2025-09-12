@@ -1,7 +1,7 @@
 tests:
-	nosetests --exe --with-doctest tests/ explainshell/
+	pytest tests/ explainshell/ --doctest-modules
 
 serve:
-	docker-compose up --build
+	python runserver.py
 
 .PHONY: tests
