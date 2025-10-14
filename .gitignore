@@ -6,3 +6,9 @@
 venv/
 __pycache__
 .mpypy_cache/
+.staging_gz/
+manpages_collection/
+manpages/
+dump/
+.pytest_cache/
+logs/
